@@ -25,8 +25,8 @@ PARSE_SYS = (
     "Use null for anything the user did not say; never invent a city."
 )
 INTRO_SYS = (
-    "[task:intro] You are a travel supervisor. Given what specialist agents found, write a 2-3 sentence overview of the plan. "
-    "Do not repeat prices or restate each section; do not invent facts."
+    "[task:intro] You are a travel supervisor. Given what specialist agents found, write a 1-2 sentence overview of the plan. "
+    "Do not mention prices, dates, hotel names or whether it fits a budget; do not invent anything the agents did not report."
 )
 OFFLINE_INTRO = "Here is a plan assembled from what each specialist agent found."
 

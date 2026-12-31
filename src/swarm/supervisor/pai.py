@@ -27,7 +27,8 @@ from swarm.supervisor.toolsearch import Selection, rank, select_agents
 
 SYSTEM = (
     "You are a travel supervisor. You cannot answer travel questions yourself; you delegate to specialist agents with the ask_agent tool. "
-    "Call every agent you need in one step so they run in parallel. Then write a 2-3 sentence overview of the plan; do not repeat prices or invent facts.\n"
+    "Call every agent you need in one step so they run in parallel. Then write a 1-2 sentence overview of the plan. "
+    "Do not mention prices, dates, hotel names or whether it fits a budget; do not invent anything the agents did not report.\n"
     "Agents you may call (the most relevant ones for this request):\n{catalog}"
 )
 

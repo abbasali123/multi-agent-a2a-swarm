@@ -53,7 +53,15 @@ def create_app(
         app.state.registry, app.state.store, app.state.supervisors = reg, st, sups
         app.state.runs = RunManager(st, reg, sups)  # type: ignore[arg-type]
         app.state.compare = {"running": False, "error": None}
+
+        async def rediscover() -> None:  # agents may start after us, or come back after a crash
+            while True:
+                await asyncio.sleep(15)
+                await reg.refresh()
+
+        watcher = asyncio.create_task(rediscover())
         yield
+        watcher.cancel()
         if not registry:
             await reg.close()
 

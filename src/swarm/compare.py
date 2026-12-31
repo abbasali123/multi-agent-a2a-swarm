@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -188,6 +188,10 @@ async def run_comparison(
     await registry.refresh()
     rows = []
     for sc in scenarios or SCENARIOS:
+        if (
+            mode == "openai" and sc.timeout_s
+        ):  # real model calls take seconds: give healthy peers room, make the slow one slower still
+            sc = replace(sc, timeout_s=15.0, chaos={a: (m, 40.0) for a, (m, _) in sc.chaos.items()})
         rows.append(
             {
                 "scenario": sc.id,

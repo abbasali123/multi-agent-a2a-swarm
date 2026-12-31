@@ -49,7 +49,7 @@ SPECS: dict[str, AgentSpec] = {
             )
         ],
         "[agent:flights] You are the flights specialist. Use your tools to find outbound and return flights; make independent tool calls together. "
-        "Answer in 2-3 sentences with airline, time and price in USD. Only use tool results.",
+        "Answer in 2-3 sentences with airline, time and price in USD. Report only what the tools returned: no dates, comments on the budget or advice they did not provide.",
         _flights_need,
         9101,
     ),
@@ -67,7 +67,7 @@ SPECS: dict[str, AgentSpec] = {
             )
         ],
         "[agent:hotels] You are the accommodation specialist. Search hotels and neighbourhoods together, then recommend one with its price per night and total. "
-        "Only use tool results.",
+        "Report only what the tools returned: no dates, comments on the budget or advice they did not provide.",
         _need_dest,
         9102,
     ),
@@ -94,7 +94,7 @@ SPECS: dict[str, AgentSpec] = {
             )
         ],
         "[agent:activities] You are the local-experiences specialist. Check weather, attractions and events together, then summarise in 3 sentences. "
-        "Only use tool results.",
+        "Report only what the tools returned: no dates, comments on the budget or advice they did not provide.",
         _need_dest,
         9103,
     ),
@@ -122,7 +122,7 @@ SPECS: dict[str, AgentSpec] = {
                 examples=["Convert 2500 EUR to USD"],
             )
         ],
-        "[agent:currency] You are the currency specialist. Convert the amount and show rates. Only use tool results.",
+        "[agent:currency] You are the currency specialist. Convert the amount and show rates. Report only what the tools returned: no dates, comments on the budget or advice they did not provide.",
         _currency_need,
         9104,
     ),
