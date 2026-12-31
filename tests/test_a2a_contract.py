@@ -146,7 +146,15 @@ async def test_stream_emits_task_then_status_and_artifact_events_then_final(clie
 
 
 async def test_stream_rejects_invalid_params_before_streaming(client):
-    r = await client.http.post("/", json={"jsonrpc": "2.0", "id": 9, "method": "message/stream", "params": {"message": {"parts": []}}})
+    r = await client.http.post(
+        "/",
+        json={
+            "jsonrpc": "2.0",
+            "id": 9,
+            "method": "message/stream",
+            "params": {"message": {"parts": []}},
+        },
+    )
     assert "text/event-stream" not in r.headers["content-type"]
     assert r.json()["error"]["code"] == m.INVALID_PARAMS and r.json()["id"] == 9
 

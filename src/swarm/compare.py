@@ -54,7 +54,7 @@ SCENARIOS = [
         "handoff",
         "Agent asks a question, user answers",
         "Plan a 3 night trip to Paris, we like history",
-        {"flights", "hotels", "activities", "currency"},
+        {"flights", "hotels", "activities"},
         expect_state="input-required",
         reply="Berlin",
         contains=["Berlin to Paris"],
