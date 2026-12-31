@@ -35,11 +35,11 @@ from contextlib import asynccontextmanager  # noqa: E402
 async def api(**overrides):
     async with swarm_env(**overrides) as sw:
         app = create_app(sw.registry.s, registry=sw.registry, store=Store(":memory:"))
-        async with app.router.lifespan_context(app):
-            async with httpx.AsyncClient(
-                transport=httpx.ASGITransport(app=app), base_url="http://t"
-            ) as c:
-                yield Api(sw, c)
+        async with (
+            app.router.lifespan_context(app),
+            httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c,
+        ):
+            yield Api(sw, c)
 
 
 async def test_health_config_agents():
@@ -137,13 +137,13 @@ async def test_api_key_enforced():
     async with swarm_env() as sw:
         s = Settings(openai_api_key=None, api_key="k", agent_urls=sw.registry.s.agent_urls)
         app = create_app(s, registry=sw.registry, store=Store(":memory:"))
-        async with app.router.lifespan_context(app):
-            async with httpx.AsyncClient(
-                transport=httpx.ASGITransport(app=app), base_url="http://t"
-            ) as c:
-                assert (await c.get("/api/agents")).status_code == 401
-                assert (await c.get("/api/agents", headers={"X-API-Key": "k"})).status_code == 200
-                assert (await c.get("/api/health")).status_code == 200
+        async with (
+            app.router.lifespan_context(app),
+            httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c,
+        ):
+            assert (await c.get("/api/agents")).status_code == 401
+            assert (await c.get("/api/agents", headers={"X-API-Key": "k"})).status_code == 200
+            assert (await c.get("/api/health")).status_code == 200
 
 
 async def test_comparison_report_runs_every_scenario_for_both_frameworks():
