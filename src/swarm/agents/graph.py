@@ -69,7 +69,7 @@ async def run_react(
                     trace.append(
                         {
                             **call,
-                            "result": content_text(msg.content)[:400],
+                            "result": content_text(msg.content)[:6000],
                             "error": getattr(msg, "status", "") == "error",
                         }
                     )

@@ -72,8 +72,6 @@ class ToolAgent:
         return t
 
     async def run(self, message: m.Message, ctx: TaskContext) -> Reply:
-        if self.chaos.mode == "slow":
-            await asyncio.sleep(self.chaos.delay_s)
         if self.chaos.mode == "error":
             raise RuntimeError("injected failure")
         brief = self._brief(message)
