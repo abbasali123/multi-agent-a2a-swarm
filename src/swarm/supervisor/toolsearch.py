@@ -116,7 +116,7 @@ def select_agents(
                 and (agent != "flights" or brief.destination)
             ):
                 chosen[agent] = Selection(agent, 0.5, "full trip request")
-    if brief.budget and brief.destination and "currency" in available:
+    if FULL_TRIP.search(prompt) and brief.budget and brief.destination and "currency" in available:
         dest_ccy = city_info(brief.destination)["currency"]
         if dest_ccy != brief.currency and "currency" not in chosen:
             chosen["currency"] = Selection(
