@@ -1,0 +1,42 @@
+# Four independent agent services, the supervisor API and the web UI.
+x-agent: &agent
+  build: .
+  env_file: [.env]
+  restart: unless-stopped
+
+services:
+  agent-flights:
+    <<: *agent
+    command: ["swarm", "agent", "flights", "--port", "9101"]
+    environment: {PUBLIC_URL: "http://agent-flights:9101"}
+  agent-hotels:
+    <<: *agent
+    command: ["swarm", "agent", "hotels", "--port", "9102"]
+    environment: {PUBLIC_URL: "http://agent-hotels:9102"}
+  agent-activities:
+    <<: *agent
+    command: ["swarm", "agent", "activities", "--port", "9103"]
+    environment: {PUBLIC_URL: "http://agent-activities:9103"}
+  agent-currency:
+    <<: *agent
+    command: ["swarm", "agent", "currency", "--port", "9104"]
+    environment: {PUBLIC_URL: "http://agent-currency:9104"}
+
+  supervisor:
+    <<: *agent
+    command: ["swarm", "supervisor"]
+    environment:
+      AGENT_URLS: http://agent-flights:9101,http://agent-hotels:9102,http://agent-activities:9103,http://agent-currency:9104
+      DB_PATH: /app/data/swarm.db
+      CORS_ORIGINS: http://localhost:${WEB_PORT:-3000}
+    volumes: [supervisor-data:/app/data]
+    depends_on: [agent-flights, agent-hotels, agent-activities, agent-currency]
+    ports: ["${API_PORT:-8000}:8000"]
+
+  web:
+    build: ./frontend
+    depends_on: [supervisor]
+    ports: ["${WEB_PORT:-3000}:80"]
+
+volumes:
+  supervisor-data:
